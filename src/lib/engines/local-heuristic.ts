@@ -30,9 +30,11 @@ const HEURISTIC_RULES: HeuristicRule[] = [
     severity: "high",
     confidence: 0.86,
     patternsId: [
-      /\b(tidak pantas|nggak pantas|gak pantas|tidak berhak|siapa (kamu|lu|lo|anda))\b.{0,40}\b(bicara|komentar|mengkritik|menilai|ceramah|soal)\b/i,
+      /\b(tidak pantas|nggak pantas|gak pantas|tidak layak|nggak layak|tidak berhak|siapa (kamu|lu|lo|anda))\b.{0,40}\b(bicara|komentar|mengkritik|menilai|ceramah|soal)\b/i,
       /\b(kamu|anda|dia|mereka)\b.{0,35}\b(sendiri (pernah|juga)|bodoh|tolol|munafik|gagal|bangkrut)\b/i,
-      /\b(dasar| Dasar)\s+(bodoh|tolol|munafik|pemalas|penipu|orang gagal)\b/i,
+      /\bdasar\s+(bodoh|tolol|munafik|pemalas|penipu|orang gagal)\b/i,
+      // Kombinasi frasa penolakan pendapat + atribut pribadi tidak relevan (urutan bebas dalam 1 kalimat)
+      /(?=.*\b(nggak usah didengerin|nggak usah didengarkan|gak usah didengerin|tidak usah didengarkan|jangan dengarkan|jangan didengarkan|tidak layak bicara|nggak layak bicara|nggak usah dipercaya|tidak usah dipercaya|gak usah dipercaya|sok tahu)\b)(?=.*\b(nggak pernah lulus|tidak pernah lulus|gak pernah lulus|tidak lulus|nggak lulus|tidak berpendidikan|bodoh|miskin|pengangguran|masih muda|bukan ahli)\b)/i,
     ],
     patternsEn: [
       /\b(no right|not qualified|who are you)\s+to\s+(talk|lecture|criticize|speak|judge)\b/i,
@@ -79,6 +81,7 @@ const HEURISTIC_RULES: HeuristicRule[] = [
       /\b(kenapa|mengapa)\s+(kita\s+)?sibuk\s+membahas\b.{0,55}\b(ketika|padahal|sementara)\s+masih banyak\b/i,
       /\b(yang lebih penting|masalah lain yang jauh lebih)\b.{0,35}\b(bukan|dibanding|menarik perhatian)\b/i,
       /\bmasih banyak masalah lain yang lebih\b/i,
+      /\b(orang\s+)?rakyat\s+(di\s+desa|kecil|bawah)\s+(enggak|nggak|gak|tidak)\s+pakai\s+(dolar|dollar|valas|saham)\b/i,
     ],
     patternsEn: [
       /\bwhy are we (talking|debating|worrying) about\b.{0,55}\bwhen\b/i,
@@ -278,8 +281,8 @@ const HEURISTIC_RULES: HeuristicRule[] = [
     severity: "medium",
     confidence: 0.81,
     patternsId: [
-      /\b(kemarin|tadi|satu|dua|tiga|beberapa)\b.{0,55}\b(jadi|berarti|jelas|artinya)\s+(semua|seluruh|setiap)\b/i,
-      /\bsaya\s+(pernah\s+)?(lihat|ketemu|temu)\s+(satu|dua|seorang)\b.{0,45}\b(semua|seluruh|pasti begitu)\b/i,
+      /\b(kemarin|tadi|satu|dua|tiga|beberapa)\b.{0,95}\b(jadi|berarti|jelas|artinya)\s+(jelas\s+|pasti\s+)?(semua|seluruh|setiap)\b/i,
+      /\bsaya\s+(pernah\s+)?(lihat|ketemu|temu)\s+(satu|dua|seorang)\b.{0,65}\b(semua|seluruh|pasti begitu)\b/i,
     ],
     patternsEn: [
       /\b(one|two|three|a couple of|a few)\b.{0,50}\b(so|therefore|proves|clearly)\s+(all|every|everyone)\b/i,
@@ -303,7 +306,7 @@ const HEURISTIC_RULES: HeuristicRule[] = [
       /\bsetelah\b.{0,55}\b(pasti|jelas)\s+itu\s+penyebab\b/i,
     ],
     patternsEn: [
-      /\b(ever )?since\b.{0,60}\b(clearly|obviously|therefore|must have)\s+(caused|is why|the reason)\b/i,
+      /\b(ever )?since\b.{0,85}\b(clearly|obviously|therefore|must have)\b.{0,40}\b(caused|is why|the reason)\b/i,
       /\bafter\b.{0,45}\bhappened,?\s+(so|clearly|it)\s+caused\b/i,
     ],
     explanationId:

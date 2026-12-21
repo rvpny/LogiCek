@@ -686,9 +686,11 @@ export function AnalyzerClient() {
                       Tidak Ditemukan Indikasi Kuat Fallacy
                     </h3>
                     <p className="text-sm text-teal-900/85 leading-relaxed">
-                      Pada ambang batas sensitivitas saat ini, struktur argumen
-                      terlihat relatif objektif. Kamu tetap dapat menurunkan
-                      ambang ke <em>Ketat</em> atau memeriksa fakta eksternal secara terpisah.
+                      {result.sensitivity === "strict"
+                        ? "Sensitivitas sudah berada di tingkat paling sensitif (Ketat), namun tidak ada pola sesat pikir yang melewati ambang batas. Kamu tetap dapat memeriksa fakta eksternal secara terpisah atau mengaktifkan Mode AI untuk analisis konteks lebih dalam."
+                        : result.sensitivity === "balanced"
+                          ? "Pada ambang batas sensitivitas Seimbang, struktur argumen terlihat relatif objektif. Kamu dapat menurunkan ambang ke Ketat atau memeriksa fakta eksternal secara terpisah."
+                          : "Pada ambang batas sensitivitas Ringan, tidak ada temuan berkeyakinan tinggi. Kamu dapat menurunkan ambang ke Seimbang atau Ketat untuk pemeriksaan lebih teliti."}
                     </p>
                   </div>
                 </div>

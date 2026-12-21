@@ -9,12 +9,24 @@ import {
 } from "../types";
 
 /**
- * Alias model Gemini terbaru yang otomatis mengarah ke rilis Flash mutakhir di Google AI API.
- * Pengguna dapat meng-override lewat GEMINI_MODEL di .env.local (mis. gemini-3.5-flash-lite atau gemini-helium).
+ * Default menggunakan model Flash-Lite terbaru agar kuota free tier lebih hemat.
+ * Pengguna dapat meng-override lewat GEMINI_MODEL di .env.local.
  */
-export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 export const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
 export const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
+
+export class AIProviderError extends Error {
+  public readonly status?: number;
+  public readonly isRateLimit: boolean;
+
+  constructor(message: string, status?: number) {
+    super(message);
+    this.name = "AIProviderError";
+    this.status = status;
+    this.isRateLimit = status === 429;
+  }
+}
 
 interface ResolvedProviderConfig {
   provider: "gemini" | "openai";
@@ -198,7 +210,10 @@ async function callGemini(
 
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
-    throw new Error(`Gemini API HTTP ${response.status}: ${errText.slice(0, 200)}`);
+    throw new AIProviderError(
+      `Gemini API HTTP ${response.status}: ${errText.slice(0, 200)}`,
+      response.status
+    );
   }
 
   const data = (await response.json()) as {
@@ -238,7 +253,10 @@ async function callOpenAI(
 
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
-    throw new Error(`OpenAI API HTTP ${response.status}: ${errText.slice(0, 200)}`);
+    throw new AIProviderError(
+      `OpenAI API HTTP ${response.status}: ${errText.slice(0, 200)}`,
+      response.status
+    );
   }
 
   const data = (await response.json()) as {

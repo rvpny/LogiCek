@@ -10,7 +10,11 @@ import {
   filterBySensitivity,
 } from "../scoring";
 import { runLocalHeuristicEngine } from "./local-heuristic";
-import { resolveAIConfig, runAIAnalysis } from "./ai-provider";
+import {
+  AIProviderError,
+  resolveAIConfig,
+  runAIAnalysis,
+} from "./ai-provider";
 
 export async function analyzeTextHybrid(
   request: AnalyzeRequest
@@ -34,7 +38,7 @@ export async function analyzeTextHybrid(
       );
       rawOutput = aiResult.output;
       engineUsed = aiResult.provider;
-    } catch {
+    } catch (error) {
       fallbackUsed = true;
       rawOutput = runLocalHeuristicEngine(
         request.text,
@@ -42,10 +46,18 @@ export async function analyzeTextHybrid(
         request.outputLanguage
       );
       engineUsed = "local";
-      notice =
-        request.outputLanguage === "en"
-          ? "AI Mode was unavailable or returned invalid output, so LogiCek automatically fell back to Local Heuristic Mode."
-          : "Mode AI sedang tidak tersedia atau mengembalikan format tidak valid, sehingga LogiCek otomatis beralih ke Mode Lokal Heuristik.";
+
+      if (error instanceof AIProviderError && error.isRateLimit) {
+        notice =
+          request.outputLanguage === "en"
+            ? "AI API rate limit reached (HTTP 429). LogiCek fell back immediately to Local Heuristic Mode without retrying to preserve your quota."
+            : "Batas kuota AI API tercapai (HTTP 429). LogiCek langsung beralih ke Mode Lokal Heuristik tanpa retry agar kuota tidak terbuang.";
+      } else {
+        notice =
+          request.outputLanguage === "en"
+            ? "AI Mode was unavailable or returned invalid output, so LogiCek automatically fell back to Local Heuristic Mode."
+            : "Mode AI sedang tidak tersedia atau mengembalikan format tidak valid, sehingga LogiCek otomatis beralih ke Mode Lokal Heuristik.";
+      }
     }
   } else {
     if (request.engineMode === "ai" && !aiConfig) {

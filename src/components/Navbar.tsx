@@ -3,11 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BarChart3, BookOpen, Clock, Scale, Sparkles, Cpu } from "lucide-react";
+import {
+  BarChart3,
+  BookOpen,
+  Clock,
+  GitCompareArrows,
+  Scale,
+  Sparkles,
+  Cpu,
+} from "lucide-react";
 import type { PublicAppConfig } from "@/lib/types";
 
 const NAV_ITEMS = [
   { href: "/", label: "Analisis", icon: Scale },
+  { href: "/bandingkan", label: "Bandingkan", icon: GitCompareArrows },
   { href: "/kamus", label: "Kamus", icon: BookOpen },
   { href: "/riwayat", label: "Riwayat", icon: Clock },
   { href: "/analitik", label: "Analitik", icon: BarChart3 },

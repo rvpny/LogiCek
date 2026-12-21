@@ -1,6 +1,8 @@
 # LogiCek
 
-**LogiCek** adalah aplikasi web untuk mendeteksi, menyorot (*inline highlight*), dan melacak potensi **logical fallacy** (sesat pikir) dalam teks Bahasa Indonesia maupun Bahasa Inggris.
+[![CI](https://github.com/rvpny/logicek/actions/workflows/ci.yml/badge.svg)](https://github.com/rvpny/logicek/actions/workflows/ci.yml)
+
+**LogiCek** adalah aplikasi web untuk mendeteksi, menyorot (*inline highlight*), membandingkan, dan melacak potensi **logical fallacy** (sesat pikir) dalam teks Bahasa Indonesia maupun Bahasa Inggris.
 
 Dibangun dengan pendekatan **hybrid / pluggable**:
 - **Mode Lokal Heuristik** langsung aktif tanpa API key, tanpa biaya, dan tanpa perlu koneksi ke layanan AI eksternal.
@@ -10,14 +12,16 @@ Dibangun dengan pendekatan **hybrid / pluggable**:
 
 ---
 
-## Fitur Utama (MVP)
+## Fitur Utama
 
-- **Editor & Inline Highlight Presisi:** Mendukung teks hingga 1.500 kata / 10.000 karakter, sorotan ramah buta warna (kombinasi warna + pola garis bawah), dukungan >1 fallacy dalam satu kalimat, dan pencocokan kutipan toleran spasi/tanda kutip.
-- **Panel Detail & Reframing:** Nama fallacy, kategori, tingkat keparahan, estimasi keyakinan, penjelasan kontekstual, saran perbaikan argumen, serta tombol umpan balik (*Akurat / Kurang Tepat*).
+- **Editor & Inline Highlight Presisi (`/`):** Mendukung teks hingga 1.500 kata / 10.000 karakter, sorotan ramah buta warna (kombinasi warna + pola garis bawah), dukungan >1 fallacy dalam satu kalimat, pencocokan kutipan toleran spasi/tanda kutip, serta **unggah file `.txt` / `.md`**.
+- **Panel Detail & Mode Revisi Interaktif:** Nama fallacy, kategori, tingkat keparahan, estimasi keyakinan, penjelasan kontekstual, saran perbaikan argumen, umpan balik (*Akurat / Kurang Tepat*), serta tombol **Terapkan Saran** yang memindahkan ke tab Editor sambil memfokuskan kutipan terkait untuk diedit manual.
 - **Kontrol Analisis:** Sensitivitas (*Ketat / Seimbang / Ringan*), pilihan bahasa penjelasan (*ID / EN*), dan pemilihan mesin (*Otomatis / Lokal / AI*).
+- **Bandingkan Dokumen A vs B (`/bandingkan`):** Bandingkan dua teks berdampingan (atau ambil dari riwayat lokal) untuk melihat selisih estimasi skor, perubahan per kategori, serta fallacy yang berkurang atau baru muncul.
 - **Kamus 15 Logical Fallacy (`/kamus`):** Katalog dwibahasa ID/EN lengkap dengan definisi, contoh sesat pikir, contoh pembanding sehat, pencarian, dan filter kategori.
 - **Riwayat Lokal (`/riwayat`):** Tersimpan di `localStorage` perangkat pengguna dengan pencarian, filter bahasa/jenis fallacy, buka ulang tanpa memanggil API, dan hapus riwayat.
-- **Ekspor Ringkasan Markdown:** Salin hasil analisis terstruktur sekali klik.
+- **Analitik & Pelacakan Tren (`/analitik`):** Total analisis, rata-rata estimasi skor, distribusi kategori, peringkat fallacy tersering, serta rasio umpan balik *Akurat vs Kurang Tepat* (acuan KPI `≥ 80%`).
+- **Ekspor Laporan Markdown:** Salin ringkasan atau unduh langsung sebagai file `.md`.
 
 ## Taksonomi 15 Logical Fallacy
 
@@ -94,6 +98,7 @@ npm run build      # Production build Next.js
 | `OPENAI_MODEL` | Opsional | `gpt-4o-mini` | ID model OpenAI-compatible. |
 | `AI_PROVIDER` | Opsional | deteksi otomatis | Paksa provider (`gemini` atau `openai`) jika kedua API key diisi. |
 | `RATE_LIMIT_MAX_REQUESTS` | Opsional | `20` | Batas permintaan `POST /api/analyze` per IP per menit. |
+| `NEXT_PUBLIC_SITE_URL` | Opsional | `https://logicek.vercel.app` | URL publik deployment untuk `sitemap.xml`. |
 
 ---
 

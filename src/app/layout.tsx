@@ -25,9 +25,26 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LogiCek — Deteksi & Pelacakan Logical Fallacy",
+  title: {
+    default: "LogiCek — Deteksi & Pelacakan Logical Fallacy",
+    template: "%s | LogiCek",
+  },
   description:
-    "Analisis, sorot, dan pahami potensi logical fallacy (sesat pikir) dalam teks Bahasa Indonesia dan Inggris dengan mode hybrid lokal heuristik & AI opsional.",
+    "Analisis, sorot, bandingkan, dan pahami potensi logical fallacy (sesat pikir) dalam teks Bahasa Indonesia dan Inggris dengan mode hybrid lokal heuristik & AI opsional.",
+  openGraph: {
+    title: "LogiCek — Deteksi & Pelacakan Logical Fallacy",
+    description:
+      "Analisis struktur logika argumen Bahasa Indonesia & Inggris secara hybrid (Mode Lokal Heuristik + Mode AI opsional).",
+    type: "website",
+    locale: "id_ID",
+    siteName: "LogiCek",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LogiCek — Deteksi & Pelacakan Logical Fallacy",
+    description:
+      "Sorot, pahami, dan bandingkan potensi logical fallacy dengan estimasi heuristik & AI opsional.",
+  },
 };
 
 export default function RootLayout({

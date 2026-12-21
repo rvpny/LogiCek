@@ -83,14 +83,40 @@ npm run build      # Production build Next.js
 
 ---
 
-## Panduan Deploy ke Vercel
+## Daftar Environment Variables
 
-1. **Push repositori ke GitHub** (pastikan `.env.local` tidak ikut ter-commit; sudah dilindungi di `.gitignore`).
-2. Masuk ke [Vercel](https://vercel.com/) → **Add New Project** → impor repositori LogiCek.
-3. Framework akan terdeteksi otomatis sebagai **Next.js** dengan build command `npm run build`.
-4. *(Opsional)* Jika ingin mengaktifkan Mode AI di deployment, tambahkan *Environment Variables* di **Settings → Environment Variables**:
-   - `GEMINI_API_KEY` (dan opsional `GEMINI_MODEL=gemini-3.5-flash-lite`)
-   - atau `OPENAI_API_KEY` (dan opsional `OPENAI_MODEL`, `OPENAI_BASE_URL`)
-   - Tanpa environment variable tersebut, LogiCek tetap berjalan penuh di Mode Lokal Heuristik.
-5. Klik **Deploy**.
-6. *(Catatan produksi)* Rate limiter bawaan bersifat *in-memory* per instance. Untuk deployment multi-instance berskala besar, disarankan mengganti backend rate limit ke Upstash Redis.
+| Variable | Wajib? | Default | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `GEMINI_API_KEY` | Opsional | — | API key Google Gemini dari [Google AI Studio](https://aistudio.google.com/) untuk mengaktifkan Mode AI. Tanpa key, aplikasi berjalan penuh di Mode Lokal Heuristik. |
+| `GEMINI_MODEL` | Opsional | `gemini-3.5-flash-lite` | ID model Gemini yang dipakai. Default memakai Flash-Lite terbaru agar kuota free tier lebih hemat. |
+| `OPENAI_API_KEY` | Opsional | — | Alternatif jika memakai OpenAI atau penyedia OpenAI-compatible. |
+| `OPENAI_BASE_URL` | Opsional | `https://api.openai.com/v1` | Endpoint dasar untuk API OpenAI-compatible. |
+| `OPENAI_MODEL` | Opsional | `gpt-4o-mini` | ID model OpenAI-compatible. |
+| `AI_PROVIDER` | Opsional | deteksi otomatis | Paksa provider (`gemini` atau `openai`) jika kedua API key diisi. |
+| `RATE_LIMIT_MAX_REQUESTS` | Opsional | `20` | Batas permintaan `POST /api/analyze` per IP per menit. |
+
+---
+
+## Checklist & Panduan Rilis GitHub + Vercel
+
+### 1. Sebelum Push ke GitHub
+- Pastikan branch aktif adalah `main`.
+- Pastikan `.env.local` **tidak** terlacak Git (`git ls-files .env*` hanya menampilkan `.env.example`).
+- Pastikan seluruh cek lulus (`npm run test`, `npm run typecheck`, `npm run lint`, `npm run build`).
+
+### 2. Push ke Repositori GitHub Baru
+```bash
+git remote add origin https://github.com/<username>/<nama-repo>.git
+git push -u origin main
+```
+Workflow GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) akan otomatis berjalan pada setiap `push` dan `pull_request` ke branch `main` (menguji `test`, `typecheck`, `lint`, dan `build` tanpa memerlukan secret API key).
+
+### 3. Deploy ke Vercel
+1. Masuk ke [Vercel](https://vercel.com/) → **Add New Project** → impor repositori GitHub LogiCek.
+2. Framework terdeteksi otomatis sebagai **Next.js** dengan build command `npm run build`.
+3. *(Opsional)* Tambahkan Environment Variables dari tabel di atas di **Settings → Environment Variables** (mis. `GEMINI_API_KEY` dan `GEMINI_MODEL=gemini-3.5-flash-lite`). Tanpa variable tersebut, LogiCek tetap berjalan penuh di **Mode Lokal Heuristik**.
+4. Klik **Deploy**.
+5. *(Catatan produksi)* Rate limiter bawaan bersifat *in-memory* per instance. Untuk deployment multi-instance berskala besar, disarankan mengganti backend rate limit ke Upstash Redis.
+
+### Rencana Selanjutnya
+Lihat [docs/fase2_plan.md](docs/fase2_plan.md) untuk daftar fitur Fase 2 yang akan dikerjakan setelah rilis awal beres.

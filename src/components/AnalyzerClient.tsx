@@ -14,7 +14,7 @@ import {
   Info,
   Loader2,
   RotateCcw,
-  Sparkles,
+  ScanText,
   Upload,
   ArrowRight,
 } from "lucide-react";
@@ -402,12 +402,12 @@ export function AnalyzerClient() {
       {/* Header ringkas editorial */}
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2 border-b border-line/80">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-            Periksa Struktur Logika Argumen
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+            Periksa struktur logika argumen
           </h1>
           <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
             Tempel artikel, esai, atau diskusi untuk menyorot potensi{" "}
-            <strong className="font-medium text-ink">15 jenis logical fallacy</strong>{" "}
+            <span className="font-medium text-ink">15 jenis logical fallacy</span>{" "}
             lengkap dengan penjelasan kontekstual dan saran penyusunan ulang kalimat.
           </p>
         </div>
@@ -426,7 +426,7 @@ export function AnalyzerClient() {
       {/* Layout 2 kolom responsif */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Kolom Kiri: Editor / Teks Tersorot */}
-        <section className="lg:col-span-7 bg-surface border border-line rounded-2xl shadow-xs overflow-hidden">
+        <section className="lg:col-span-7 bg-surface border border-line rounded-2xl overflow-hidden">
           {/* Toolbar atas editor */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-line bg-surface-muted/60">
             <div className="inline-flex items-center rounded-lg bg-surface border border-line p-0.5">
@@ -519,10 +519,10 @@ export function AnalyzerClient() {
                     handleSelectSample(sample.id, sample.text, sample.language)
                   }
                   title={sample.tagId}
-                  className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
                     isActive
-                      ? "bg-accent text-white border-accent shadow-xs"
-                      : "bg-surface-muted/70 text-ink border-line hover:bg-surface-muted hover:border-ink/25"
+                      ? "bg-accent text-white border-accent"
+                      : "bg-canvas text-ink-muted border-line hover:text-ink hover:border-line-strong"
                   }`}
                 >
                   {sample.labelId}
@@ -652,7 +652,7 @@ export function AnalyzerClient() {
                 type="button"
                 onClick={handleAnalyze}
                 disabled={isLoading}
-                className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg text-sm font-semibold text-white bg-accent hover:bg-accent-hover disabled:opacity-60 transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg text-sm font-medium text-white bg-accent hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60 transition-[background-color,transform,opacity]"
               >
                 {isLoading ? (
                   <>
@@ -661,8 +661,8 @@ export function AnalyzerClient() {
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4" />
-                    <span>Analisis Argumen</span>
+                    <ScanText className="w-4 h-4" strokeWidth={1.75} />
+                    <span>Analisis argumen</span>
                   </>
                 )}
               </button>
@@ -716,39 +716,40 @@ export function AnalyzerClient() {
               )}
 
               {/* Kartu Ringkasan & Estimasi Skor */}
-              <div className="rounded-2xl bg-surface border border-line p-5 shadow-xs space-y-4">
+              <div className="rounded-2xl bg-surface border border-line p-5 space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-[11px] font-medium text-ink-muted uppercase tracking-wide">
-                      Estimasi Skor Logika
+                    <div className="text-xs font-medium text-ink-muted">
+                      Estimasi skor logika
                     </div>
-                    <div className="flex items-baseline gap-1.5 mt-0.5">
-                      <span className="font-mono text-4xl font-bold tracking-tight text-ink">
+                    <div className="flex items-baseline gap-1.5 mt-1">
+                      <span className="font-mono text-4xl font-medium tabular-nums tracking-tight text-ink">
                         ~{result.overallScore}
                       </span>
-                      <span className="font-mono text-sm text-ink-muted">/100</span>
+                      <span className="font-mono text-sm tabular-nums text-ink-subtle">/100</span>
                     </div>
-                    <p className="text-[11px] text-ink-muted mt-0.5">
-                      Estimasi heuristik/AI, bukan ukuran kebenaran faktual.
+                    <p className="text-[11px] text-ink-subtle mt-1">
+                      Estimasi heuristik/AI, bukan ukuran kebenaran faktual
                     </p>
                   </div>
 
                   <div className="flex flex-col items-end gap-2">
                     {scoreMeta && (
                       <span
-                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${scoreMeta.color}`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border ${scoreMeta.color}`}
                       >
                         {scoreMeta.label}
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-muted border border-line text-[11px] font-medium text-ink-muted">
-                      {result.engineUsed === "local" ? (
-                        <Cpu className="w-3 h-3" />
-                      ) : (
-                        <Sparkles className="w-3 h-3 text-accent" />
-                      )}
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-canvas border border-line text-[11px] font-medium text-ink-muted">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          result.engineUsed === "local" ? "bg-ink-subtle" : "bg-accent"
+                        }`}
+                        aria-hidden="true"
+                      />
                       {result.engineUsed === "local"
-                        ? "Lokal Heuristik"
+                        ? "Lokal heuristik"
                         : result.engineUsed === "gemini"
                           ? "Gemini AI"
                           : "OpenAI"}
@@ -759,7 +760,7 @@ export function AnalyzerClient() {
                 {/* Progress bar estimasi skor */}
                 <div className="h-2 w-full rounded-full bg-surface-muted overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${
+                    className={`h-full rounded-full ${
                       scoreMeta?.bar ?? "bg-accent"
                     }`}
                     style={{ width: `${result.overallScore}%` }}

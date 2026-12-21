@@ -75,10 +75,10 @@ export function FindingCard({
     <article
       id={`finding-card-${finding.id}`}
       onClick={onSelect}
-      className={`rounded-xl bg-surface border border-line border-l-4 ${meta.borderAccentClass} p-4 cursor-pointer transition-all ${
+      className={`rounded-xl bg-surface border border-line border-l-4 ${meta.borderAccentClass} p-5 cursor-pointer transition-colors ${
         isActive
-          ? "ring-2 ring-accent/30 shadow-sm border-accent/40"
-          : "hover:border-ink/20 hover:shadow-xs"
+          ? "ring-2 ring-accent/25 border-accent/40"
+          : "hover:border-line-strong"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -101,23 +101,23 @@ export function FindingCard({
               {outputLanguage === "en" ? severity.en : severity.id}
             </span>
           </div>
-          <h3 className="text-base font-semibold text-ink tracking-tight">
+          <h3 className="text-[16px] font-medium text-ink tracking-tight">
             {finding.fallacyType}
           </h3>
         </div>
 
         <div className="text-right shrink-0">
-          <div className="font-mono text-sm font-semibold text-ink">
+          <div className="font-mono text-sm font-medium tabular-nums text-ink">
             ~{confidencePct}%
           </div>
-          <div className="text-[10px] text-ink-muted leading-tight">
+          <div className="text-[11px] text-ink-subtle leading-tight">
             {outputLanguage === "en" ? "est. confidence" : "estimasi keyakinan"}
           </div>
         </div>
       </div>
 
       {/* Kutipan kalimat */}
-      <blockquote className="mt-3 pl-3 border-l-2 border-line font-serif text-sm text-ink-muted italic leading-relaxed">
+      <blockquote className="mt-3 pl-3 border-l-2 border-line-strong font-serif text-[15px] text-ink-muted leading-relaxed">
         “{finding.exactQuote}”
       </blockquote>
 

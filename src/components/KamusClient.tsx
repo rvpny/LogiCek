@@ -41,8 +41,8 @@ export function KamusClient() {
     <div className="space-y-6">
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-line">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-            Kamus 15 Logical Fallacy
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+            Kamus 15 logical fallacy
           </h1>
           <p className="text-sm text-ink-muted leading-relaxed">
             Panduan referensi lengkap untuk mengenali, membedakan, dan menghindari
@@ -95,7 +95,7 @@ export function KamusClient() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
                   isActive
                     ? "bg-accent text-white border-accent"
                     : "bg-surface text-ink-muted border-line hover:text-ink hover:bg-surface-muted"
@@ -139,7 +139,7 @@ export function KamusClient() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-lg font-bold tracking-tight text-ink">
+                    <h2 className="text-lg font-medium tracking-tight text-ink">
                       {item.type}
                     </h2>
                     <p className="text-xs text-ink-muted font-medium">

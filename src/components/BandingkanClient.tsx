@@ -143,8 +143,8 @@ export function BandingkanClient() {
     <div className="space-y-6">
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-line">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-            Bandingkan Dokumen A vs B
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+            Bandingkan dokumen A dan B
           </h1>
           <p className="text-sm text-ink-muted leading-relaxed">
             Bandingkan dua teks berdampingan (misalnya draf sebelum vs sesudah revisi)
@@ -285,10 +285,10 @@ export function BandingkanClient() {
           <div className="rounded-2xl bg-surface border border-line p-5 shadow-xs">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
               <div className="rounded-xl bg-surface-muted/60 border border-line/80 p-4 text-center">
-                <div className="text-[11px] uppercase tracking-wide font-medium text-ink-muted">
-                  Dokumen A (Estimasi)
+                <div className="text-xs font-medium text-ink-muted">
+                  Dokumen A (estimasi)
                 </div>
-                <div className="font-mono text-3xl font-bold text-ink mt-1">
+                <div className="font-mono text-3xl font-medium tabular-nums text-ink mt-1">
                   ~{comparison.scoreA}
                 </div>
                 <div className="text-xs text-ink-muted mt-0.5">
@@ -326,10 +326,10 @@ export function BandingkanClient() {
               </div>
 
               <div className="rounded-xl bg-surface-muted/60 border border-line/80 p-4 text-center">
-                <div className="text-[11px] uppercase tracking-wide font-medium text-ink-muted">
-                  Dokumen B (Estimasi)
+                <div className="text-xs font-medium text-ink-muted">
+                  Dokumen B (estimasi)
                 </div>
-                <div className="font-mono text-3xl font-bold text-ink mt-1">
+                <div className="font-mono text-3xl font-medium tabular-nums text-ink mt-1">
                   ~{comparison.scoreB}
                 </div>
                 <div className="text-xs text-ink-muted mt-0.5">

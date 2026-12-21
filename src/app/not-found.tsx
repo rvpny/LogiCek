@@ -8,10 +8,10 @@ export default function NotFound() {
         <div className="w-12 h-12 mx-auto rounded-xl bg-accent-soft text-accent flex items-center justify-center">
           <Compass className="w-6 h-6" />
         </div>
-        <div className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+        <div className="font-mono text-xs text-ink-subtle">
           Error 404
         </div>
-        <h1 className="text-2xl font-bold text-ink">Halaman Tidak Ditemukan</h1>
+        <h1 className="text-2xl font-medium text-ink">Halaman tidak ditemukan</h1>
         <p className="text-sm text-ink-muted leading-relaxed">
           Tautan yang kamu buka tidak tersedia atau sudah dipindahkan. Kembali ke
           halaman analisis untuk memeriksa argumen.

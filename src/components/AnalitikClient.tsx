@@ -57,8 +57,8 @@ export function AnalitikClient() {
     <div className="space-y-6">
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-line">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-            Analitik & Pelacakan Tren
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+            Analitik dan pelacakan tren
           </h1>
           <p className="text-sm text-ink-muted leading-relaxed">
             Ringkasan pola sesat pikir dan umpan balik yang dihitung langsung dari{" "}
@@ -108,7 +108,7 @@ export function AnalitikClient() {
                 <span>Total Analisis</span>
                 <FileSearch className="w-4 h-4 text-accent" />
               </div>
-              <div className="font-mono text-3xl font-bold text-ink">
+              <div className="font-mono text-3xl font-medium tabular-nums text-ink">
                 {summary.totalAnalyses}
               </div>
               <p className="text-[11px] text-ink-muted">
@@ -121,7 +121,7 @@ export function AnalitikClient() {
                 <span>Total Temuan</span>
                 <BarChart3 className="w-4 h-4 text-accent" />
               </div>
-              <div className="font-mono text-3xl font-bold text-ink">
+              <div className="font-mono text-3xl font-medium tabular-nums text-ink">
                 {summary.totalFindings}
               </div>
               <p className="text-[11px] text-ink-muted">
@@ -136,7 +136,7 @@ export function AnalitikClient() {
                 <Gauge className="w-4 h-4 text-accent" />
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="font-mono text-3xl font-bold text-ink">
+                <span className="font-mono text-3xl font-medium tabular-nums text-ink">
                   ~{summary.averageEstimatedScore}
                 </span>
                 <span className="font-mono text-xs text-ink-muted">/100</span>
@@ -151,7 +151,7 @@ export function AnalitikClient() {
                 <span>Rasio Feedback Akurat</span>
                 <ThumbsUp className="w-4 h-4 text-accent" />
               </div>
-              <div className="font-mono text-3xl font-bold text-ink">
+              <div className="font-mono text-3xl font-medium tabular-nums text-ink">
                 {summary.feedbackStats.helpfulRatePct !== null
                   ? `${summary.feedbackStats.helpfulRatePct}%`
                   : "—"}
@@ -199,7 +199,7 @@ export function AnalitikClient() {
                       </div>
                       <div className="h-2.5 w-full rounded-full bg-surface-muted overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${meta.barClass}`}
+                          className={`h-full rounded-full ${meta.barClass}`}
                           style={{ width: `${count > 0 ? Math.max(4, widthPct) : 0}%` }}
                         />
                       </div>
@@ -249,7 +249,7 @@ export function AnalitikClient() {
                         </div>
                         <div className="h-2 w-full rounded-full bg-surface-muted overflow-hidden">
                           <div
-                            className={`h-full rounded-full transition-all duration-500 ${meta.barClass}`}
+                            className={`h-full rounded-full ${meta.barClass}`}
                             style={{ width: `${Math.max(5, widthPct)}%` }}
                           />
                         </div>

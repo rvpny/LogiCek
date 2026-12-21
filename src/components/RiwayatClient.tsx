@@ -5,10 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Clock,
-  Cpu,
   ExternalLink,
   Search,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 import {
@@ -81,8 +79,8 @@ export function RiwayatClient() {
     <div className="space-y-6">
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-line">
         <div className="space-y-1.5 max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-            Riwayat Analisis Lokal
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+            Riwayat analisis lokal
           </h1>
           <p className="text-sm text-ink-muted leading-relaxed">
             Seluruh analisis disimpan di <code className="font-mono text-xs">localStorage</code>{" "}
@@ -191,12 +189,15 @@ export function RiwayatClient() {
                     <span>•</span>
                     <span className="font-mono uppercase">{item.result.language}</span>
                     <span>•</span>
-                    <span className="inline-flex items-center gap-1">
-                      {item.result.engineUsed === "local" ? (
-                        <Cpu className="w-3 h-3" />
-                      ) : (
-                        <Sparkles className="w-3 h-3 text-accent" />
-                      )}
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          item.result.engineUsed === "local"
+                            ? "bg-ink-subtle"
+                            : "bg-accent"
+                        }`}
+                        aria-hidden="true"
+                      />
                       {item.result.engineUsed === "local"
                         ? "Lokal"
                         : item.result.engineUsed}
@@ -227,10 +228,10 @@ export function RiwayatClient() {
 
                 <div className="flex items-center gap-3 shrink-0">
                   <div className="text-right">
-                    <div className="font-mono text-lg font-bold text-ink">
+                    <div className="font-mono text-lg font-medium tabular-nums text-ink">
                       ~{item.result.overallScore}
                     </div>
-                    <div className="text-[10px] text-ink-muted">
+                    <div className="text-[11px] text-ink-subtle tabular-nums">
                       est. skor • {item.result.findings.length} temuan
                     </div>
                   </div>

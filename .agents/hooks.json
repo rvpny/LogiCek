@@ -1,0 +1,25 @@
+{
+  "env-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|edit_file|write_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/env-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "logicek-reminder": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/turn-reminder.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

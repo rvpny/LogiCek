@@ -86,7 +86,7 @@ export function HighlightViewer({
                   ? "Click to inspect details"
                   : "Klik untuk lihat detail"
               }`}
-              className={`inline text-left cursor-pointer rounded-xs px-0.5 py-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-accent/40 ${
+              className={`inline text-left cursor-pointer rounded-xs px-0.5 py-0.5 transition-colors focus:outline-none focus:ring-2 focus:ring-accent/40 ${
                 isSelected ? meta.activeHighlightClass : meta.highlightClass
               }`}
             >

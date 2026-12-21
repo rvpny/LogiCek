@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -8,16 +8,19 @@ import {
   CheckCircle2,
   ClipboardCopy,
   Cpu,
+  Download,
   Edit3,
   Eye,
   Info,
   Loader2,
   RotateCcw,
   Sparkles,
+  Upload,
   ArrowRight,
 } from "lucide-react";
 import { HighlightViewer } from "@/components/HighlightViewer";
 import { FindingCard } from "@/components/FindingCard";
+import { findQuoteOffset } from "@/lib/highlight";
 import { SAMPLE_TEXTS } from "@/lib/samples";
 import { CATEGORY_META } from "@/lib/taxonomy";
 import {
@@ -129,6 +132,13 @@ export function AnalyzerClient() {
   const [activeSampleId, setActiveSampleId] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, FeedbackEntry>>({});
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [editHint, setEditHint] = useState<string | null>(null);
+  const [pendingSelection, setPendingSelection] = useState<{
+    start: number;
+    end: number;
+  } | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const wordCount = useMemo(() => countWords(text), [text]);
   const charCount = text.length;
@@ -164,6 +174,16 @@ export function AnalyzerClient() {
 
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Fokus dan sorot kutipan di textarea saat pengguna menekan "Terapkan Saran"
+  useEffect(() => {
+    if (viewMode === "edit" && pendingSelection && textareaRef.current) {
+      const el = textareaRef.current;
+      el.focus();
+      el.setSelectionRange(pendingSelection.start, pendingSelection.end);
+      setPendingSelection(null);
+    }
+  }, [viewMode, pendingSelection]);
 
   async function handleAnalyze() {
     setError(null);
@@ -288,10 +308,80 @@ export function AnalyzerClient() {
     setText("");
     setResult(null);
     setError(null);
+    setEditHint(null);
+    setPendingSelection(null);
     setActiveFindingId(null);
     setActiveSampleId(null);
     setCurrentHistoryId(null);
     setViewMode("edit");
+  }
+
+  function handleFocusQuoteInEditor(exactQuote: string, fallacyType: string) {
+    setActiveSampleId(null);
+    const match = findQuoteOffset(text, exactQuote);
+    setViewMode("edit");
+    if (match) {
+      setPendingSelection({ start: match.start, end: match.end });
+      setEditHint(
+        `Kutipan terkait "${fallacyType}" disorot di Editor. Silakan revisi secara manual lalu klik "Analisis Argumen" untuk menguji ulang.`
+      );
+    } else {
+      setEditHint(
+        `Berpindah ke Editor untuk merevisi temuan "${fallacyType}". Kutipan tidak cocok persis di teks saat ini.`
+      );
+    }
+  }
+
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    // Reset value agar file yang sama bisa dipilih ulang
+    e.target.value = "";
+    if (!file) return;
+
+    const lowerName = file.name.toLowerCase();
+    if (!lowerName.endsWith(".txt") && !lowerName.endsWith(".md")) {
+      setError("Format file tidak didukung. Unggah file .txt atau .md.");
+      return;
+    }
+
+    try {
+      const content = await file.text();
+      if (content.length > WORD_LIMITS.maxChars) {
+        setError(
+          `Isi file "${file.name}" (${content.length.toLocaleString(
+            "id-ID"
+          )} karakter) melebihi batas maksimal ${WORD_LIMITS.maxChars.toLocaleString(
+            "id-ID"
+          )} karakter.`
+        );
+        return;
+      }
+
+      setText(content);
+      setActiveSampleId(null);
+      setResult(null);
+      setActiveFindingId(null);
+      setEditHint(null);
+      setError(null);
+      setViewMode("edit");
+    } catch {
+      setError("Gagal membaca file yang diunggah.");
+    }
+  }
+
+  function handleDownloadMarkdown() {
+    if (!result) return;
+    const markdown = formatMarkdownSummary(text, result);
+    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `logicek-laporan-${dateStamp}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   }
 
   async function handleCopySummary() {
@@ -372,7 +462,26 @@ export function AnalyzerClient() {
               </button>
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-ink-muted font-mono">
+            <div className="flex items-center gap-2.5">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".txt,.md,text/plain,text/markdown"
+                onChange={handleFileUpload}
+                className="hidden"
+                aria-label="Unggah file teks atau markdown"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-surface border border-line text-ink hover:bg-surface-muted transition-colors"
+                title="Muat teks dari file .txt atau .md"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Unggah .txt/.md</span>
+              </button>
+
+              <div className="flex items-center gap-3 text-xs text-ink-muted font-mono">
               <span
                 className={
                   wordCount > WORD_LIMITS.max ? "text-rose-700 font-semibold" : ""
@@ -390,6 +499,7 @@ export function AnalyzerClient() {
                   <span className="hidden sm:inline">~{estSeconds} dtk</span>
                 </>
               )}
+              </div>
             </div>
           </div>
 
@@ -432,17 +542,32 @@ export function AnalyzerClient() {
                 outputLanguage={result.outputLanguage}
               />
             ) : (
-              <textarea
-                value={text}
-                onChange={(e) => {
-                  setText(e.target.value);
-                  if (activeSampleId) setActiveSampleId(null);
-                  if (error) setError(null);
-                }}
-                placeholder="Tempel teks opini, berita, esai, atau komentar yang ingin diuji logikanya di sini (minimal 10 kata)..."
-                className="w-full min-h-[270px] resize-y bg-transparent font-serif text-[17px] leading-[1.8] text-ink placeholder:text-ink-muted/60 focus:outline-none"
-                aria-label="Teks yang akan dianalisis"
-              />
+              <div className="space-y-2.5">
+                {editHint && (
+                  <div className="flex items-start justify-between gap-2 rounded-lg bg-accent-soft border border-accent/20 px-3 py-2 text-xs text-accent">
+                    <span>{editHint}</span>
+                    <button
+                      type="button"
+                      onClick={() => setEditHint(null)}
+                      className="font-semibold hover:underline shrink-0"
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                )}
+                <textarea
+                  ref={textareaRef}
+                  value={text}
+                  onChange={(e) => {
+                    setText(e.target.value);
+                    if (activeSampleId) setActiveSampleId(null);
+                    if (error) setError(null);
+                  }}
+                  placeholder="Tempel teks opini, berita, esai, atau komentar yang ingin diuji logikanya di sini (minimal 10 kata)..."
+                  className="w-full min-h-[270px] resize-y bg-transparent font-serif text-[17px] leading-[1.8] text-ink placeholder:text-ink-muted/60 focus:outline-none"
+                  aria-label="Teks yang akan dianalisis"
+                />
+              </div>
             )}
           </div>
 
@@ -666,28 +791,38 @@ export function AnalyzerClient() {
                 </div>
 
                 {/* Aksi ringkasan */}
-                <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                   <span className="text-ink-muted">
                     Bahasa: <strong className="text-ink">{result.language.toUpperCase()}</strong> •{" "}
                     {result.totalSentences} kalimat
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleCopySummary}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-surface hover:bg-surface-muted text-ink font-medium transition-colors"
-                  >
-                    {copiedSummary ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-teal-700" />
-                        <span>Ringkasan Disalin</span>
-                      </>
-                    ) : (
-                      <>
-                        <ClipboardCopy className="w-3.5 h-3.5" />
-                        <span>Salin Markdown</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleCopySummary}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-surface hover:bg-surface-muted text-ink font-medium transition-colors"
+                    >
+                      {copiedSummary ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-teal-700" />
+                          <span>Disalin</span>
+                        </>
+                      ) : (
+                        <>
+                          <ClipboardCopy className="w-3.5 h-3.5" />
+                          <span>Salin</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDownloadMarkdown}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-surface hover:bg-surface-muted text-ink font-medium transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Unduh .md</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -726,6 +861,12 @@ export function AnalyzerClient() {
                         index={index}
                         isActive={finding.id === activeFindingId}
                         onSelect={() => handleSelectFinding(finding.id)}
+                        onEditInEditor={() =>
+                          handleFocusQuoteInEditor(
+                            finding.exactQuote,
+                            finding.fallacyType
+                          )
+                        }
                         feedback={feedbackMap[key]?.verdict}
                         onFeedback={(verdict) =>
                           handleFeedback(finding.id, finding.fallacyType, verdict)

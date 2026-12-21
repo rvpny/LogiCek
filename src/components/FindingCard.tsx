@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Check,
   Copy,
+  Edit3,
   Lightbulb,
   ThumbsDown,
   ThumbsUp,
@@ -17,6 +18,7 @@ interface FindingCardProps {
   index: number;
   isActive: boolean;
   onSelect: () => void;
+  onEditInEditor?: () => void;
   feedback?: "accurate" | "inaccurate";
   onFeedback: (verdict: "accurate" | "inaccurate") => void;
   outputLanguage: SupportedLanguage;
@@ -48,6 +50,7 @@ export function FindingCard({
   index,
   isActive,
   onSelect,
+  onEditInEditor,
   feedback,
   onFeedback,
   outputLanguage,
@@ -130,23 +133,45 @@ export function FindingCard({
             <Lightbulb className="w-3.5 h-3.5" />
             {outputLanguage === "en" ? "Suggested Reframing" : "Saran Perbaikan Argumen"}
           </span>
-          <button
-            type="button"
-            onClick={handleCopySuggestion}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
-          >
-            {copied ? (
-              <>
-                <Check className="w-3 h-3 text-teal-700" />
-                <span>{outputLanguage === "en" ? "Copied" : "Disalin"}</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3 h-3" />
-                <span>{outputLanguage === "en" ? "Copy" : "Salin"}</span>
-              </>
+          <div className="flex items-center gap-2.5">
+            {onEditInEditor && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEditInEditor();
+                }}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-accent hover:text-accent-hover transition-colors"
+                title={
+                  outputLanguage === "en"
+                    ? "Switch to Editor and focus this quote for manual revision"
+                    : "Buka tab Editor dan sorot kutipan ini untuk diedit manual"
+                }
+              >
+                <Edit3 className="w-3 h-3" />
+                <span>
+                  {outputLanguage === "en" ? "Edit in Editor" : "Terapkan Saran"}
+                </span>
+              </button>
             )}
-          </button>
+            <button
+              type="button"
+              onClick={handleCopySuggestion}
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3 h-3 text-teal-700" />
+                  <span>{outputLanguage === "en" ? "Copied" : "Disalin"}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3" />
+                  <span>{outputLanguage === "en" ? "Copy" : "Salin"}</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
         <p className="text-xs text-ink leading-relaxed">{finding.suggestion}</p>
       </div>

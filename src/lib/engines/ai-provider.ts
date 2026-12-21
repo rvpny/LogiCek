@@ -114,12 +114,13 @@ STRICT RULES:
 1. You MUST ONLY use the exact 15 fallacy types below (do NOT invent new types):
 ${taxonomyList}
 2. Each finding's "category" MUST exactly match its fallacyType mapping above.
-3. Do NOT flag reasonable opinions, polite criticism, factual disagreements, jokes, or light sarcasm as fallacies.
-4. If no clear fallacy exists, return an empty "findings" array.
-5. "exactQuote" MUST be copied verbatim from the user's text so the UI can highlight it accurately.
-6. Write "summary", "explanation", and "suggestion" in ${langLabel}.
-7. Sensitivity mode: "${sensitivity}". (strict = flag subtler patterns; balanced = clear patterns only; lenient = only high-confidence clear fallacies).
-8. Output ONLY valid JSON matching this schema:
+3. Analyze both explicit claims and implicit argumentative moves (such as implied premises, indirect dismissals, framing shifts, or unstated conclusions). Do NOT exempt a passage merely because it is presented as personal opinion, public speech, commentary, or rhetorical phrasing—evaluate the underlying logical move.
+4. Still avoid false positives: do NOT flag well-reasoned opinions, polite evidence-based criticism, genuine factual disagreements, harmless jokes, or light non-argumentative sarcasm when no logical flaw is present.
+5. If no clear fallacy exists, return an empty "findings" array.
+6. "exactQuote" MUST be copied verbatim from the user's text so the UI can highlight it accurately.
+7. Write "summary", "explanation", and "suggestion" in ${langLabel}.
+8. Sensitivity mode: "${sensitivity}". (strict = flag subtler patterns; balanced = clear patterns only; lenient = only high-confidence clear fallacies).
+9. Output ONLY valid JSON matching this schema:
 {
   "language": "id" | "en",
   "summary": "string",

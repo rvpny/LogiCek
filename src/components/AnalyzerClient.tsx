@@ -126,6 +126,7 @@ export function AnalyzerClient() {
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
   const [currentHistoryId, setCurrentHistoryId] = useState<string | null>(null);
   const [activeFindingId, setActiveFindingId] = useState<string | null>(null);
+  const [activeSampleId, setActiveSampleId] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, FeedbackEntry>>({});
   const [copiedSummary, setCopiedSummary] = useState(false);
 
@@ -245,7 +246,12 @@ export function AnalyzerClient() {
     }
   }
 
-  function handleSelectSample(sampleText: string, sampleLang: SupportedLanguage) {
+  function handleSelectSample(
+    sampleId: string,
+    sampleText: string,
+    sampleLang: SupportedLanguage
+  ) {
+    setActiveSampleId(sampleId);
     setText(sampleText);
     setLanguageMode(sampleLang);
     setError(null);
@@ -283,6 +289,7 @@ export function AnalyzerClient() {
     setResult(null);
     setError(null);
     setActiveFindingId(null);
+    setActiveSampleId(null);
     setCurrentHistoryId(null);
     setViewMode("edit");
   }
@@ -391,21 +398,27 @@ export function AnalyzerClient() {
             <span className="text-[11px] font-medium text-ink-muted mr-1">
               Contoh cepat:
             </span>
-            {SAMPLE_TEXTS.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => handleSelectSample(sample.text, sample.language)}
-                title={sample.tagId}
-                className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
-                  sample.isControlNegative
-                    ? "bg-teal-50/70 text-teal-800 border-teal-200 hover:bg-teal-100/70"
-                    : "bg-surface-muted/70 text-ink border-line hover:bg-surface-muted hover:border-ink/25"
-                }`}
-              >
-                {sample.labelId}
-              </button>
-            ))}
+            {SAMPLE_TEXTS.map((sample) => {
+              const isActive = activeSampleId === sample.id;
+              return (
+                <button
+                  key={sample.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() =>
+                    handleSelectSample(sample.id, sample.text, sample.language)
+                  }
+                  title={sample.tagId}
+                  className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                    isActive
+                      ? "bg-accent text-white border-accent shadow-xs"
+                      : "bg-surface-muted/70 text-ink border-line hover:bg-surface-muted hover:border-ink/25"
+                  }`}
+                >
+                  {sample.labelId}
+                </button>
+              );
+            })}
           </div>
 
           {/* Area Editor / Highlight */}
@@ -423,6 +436,7 @@ export function AnalyzerClient() {
                 value={text}
                 onChange={(e) => {
                   setText(e.target.value);
+                  if (activeSampleId) setActiveSampleId(null);
                   if (error) setError(null);
                 }}
                 placeholder="Tempel teks opini, berita, esai, atau komentar yang ingin diuji logikanya di sini (minimal 10 kata)..."
@@ -687,10 +701,12 @@ export function AnalyzerClient() {
                     </h3>
                     <p className="text-sm text-teal-900/85 leading-relaxed">
                       {result.sensitivity === "strict"
-                        ? "Sensitivitas sudah berada di tingkat paling sensitif (Ketat), namun tidak ada pola sesat pikir yang melewati ambang batas. Kamu tetap dapat memeriksa fakta eksternal secara terpisah atau mengaktifkan Mode AI untuk analisis konteks lebih dalam."
+                        ? result.engineUsed === "local"
+                          ? "Sensitivitas sudah berada di tingkat paling sensitif (Ketat) pada Mode Lokal Heuristik, namun tidak ada pola sesat pikir yang melewati ambang batas. Kamu tetap dapat memeriksa fakta eksternal secara terpisah atau mengaktifkan Mode AI untuk analisis konteks lebih dalam."
+                          : `Sensitivitas sudah berada di tingkat paling sensitif (Ketat) menggunakan Mode AI (${result.engineUsed === "gemini" ? "Gemini" : "OpenAI"}), namun tidak ada pola sesat pikir yang melewati ambang batas. Kamu tetap dapat memeriksa fakta eksternal secara terpisah.`
                         : result.sensitivity === "balanced"
-                          ? "Pada ambang batas sensitivitas Seimbang, struktur argumen terlihat relatif objektif. Kamu dapat menurunkan ambang ke Ketat atau memeriksa fakta eksternal secara terpisah."
-                          : "Pada ambang batas sensitivitas Ringan, tidak ada temuan berkeyakinan tinggi. Kamu dapat menurunkan ambang ke Seimbang atau Ketat untuk pemeriksaan lebih teliti."}
+                          ? `Pada ambang batas sensitivitas Seimbang (${result.engineUsed === "local" ? "Mode Lokal Heuristik" : `Mode AI ${result.engineUsed === "gemini" ? "Gemini" : "OpenAI"}`}), struktur argumen terlihat relatif objektif. Kamu dapat menurunkan ambang ke Ketat atau memeriksa fakta eksternal secara terpisah.`
+                          : `Pada ambang batas sensitivitas Ringan (${result.engineUsed === "local" ? "Mode Lokal Heuristik" : `Mode AI ${result.engineUsed === "gemini" ? "Gemini" : "OpenAI"}`}), tidak ada temuan berkeyakinan tinggi. Kamu dapat menurunkan ambang ke Seimbang atau Ketat untuk pemeriksaan lebih teliti.`}
                     </p>
                   </div>
                 </div>

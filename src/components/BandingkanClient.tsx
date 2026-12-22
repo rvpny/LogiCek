@@ -58,10 +58,10 @@ export function BandingkanClient() {
   }, [resultA, resultB]);
 
   function loadSamplePair() {
-    const debat = SAMPLE_TEXTS.find((s) => s.id === "debat-politik");
-    const objektif = SAMPLE_TEXTS.find((s) => s.id === "teks-objektif");
-    if (debat && objektif) {
-      setTextA(debat.text);
+    const retoris = SAMPLE_TEXTS.find((s) => !s.isControlNegative && s.language === "id");
+    const objektif = SAMPLE_TEXTS.find((s) => s.isControlNegative);
+    if (retoris && objektif) {
+      setTextA(retoris.text);
       setTextB(objektif.text);
       setResultA(null);
       setResultB(null);

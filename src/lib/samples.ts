@@ -8,54 +8,72 @@ export interface SampleText {
   tagEn: string;
   language: SupportedLanguage;
   text: string;
+  source: string;
+  sourceUrl?: string;
   isControlNegative?: boolean;
 }
 
 export const SAMPLE_TEXTS: SampleText[] = [
   {
-    id: "debat-politik",
-    labelId: "Debat Politik",
-    labelEn: "Political Debate",
-    tagId: "3–4 potensi sesat pikir",
-    tagEn: "3–4 likely fallacies",
+    id: "bung-tomo-1945",
+    labelId: "Bung Tomo (1945)",
+    labelEn: "Bung Tomo (1945)",
+    tagId: "Retorika pidato bersejarah",
+    tagEn: "Historical speech rhetoric",
     language: "id",
-    text: "Kamu tidak pantas bicara soal kebijakan ekonomi karena bisnis kamu sendiri pernah bangkrut lima tahun lalu. Lagipula, kenapa kita sibuk membahas inflasi pangan ketika masih banyak masalah lain yang lebih menarik perhatian? Kamu harus pilih: dukung penuh paket kebijakan ini atau berarti kamu ingin negara ini hancur. Jangan menegur kami soal anggaran perjalanan dinas, dulu pihak kamu sendiri juga melakukan hal yang sama.",
+    source: "Bung Tomo — Pidato 10 November 1945, Surabaya (Wikisource)",
+    sourceUrl: "https://id.wikisource.org/wiki/Pidato_Bung_Tomo_10_November_1945",
+    text: "Saudara-saudara, kita semuanya, kita bangsa Indonesia yang ada di Surabaya ini akan menerima tantangan tentara Inggris itu. Tuntutan itu, walaupun kita tahu bahwa kau sekali lagi akan mengancam kita untuk menggempur kita dengan kekuatan yang ada, tetapi inilah jawaban kita: selama banteng-banteng Indonesia masih mempunyai darah merah yang dapat membikin secarik kain putih merah dan putih, maka selama itu tidak akan kita mau menyerah kepada siapapun juga. Dan untuk kita, saudara-saudara, lebih baik kita hancur lebur daripada tidak merdeka. Semboyan kita tetap: merdeka atau mati!",
   },
   {
-    id: "iklan-manipulatif",
-    labelId: "Iklan Manipulatif",
-    labelEn: "Manipulative Ad",
-    tagId: "Emosi & otoritas",
-    tagEn: "Emotion & authority",
+    id: "hatta-1957",
+    labelId: "Mohammad Hatta (1957)",
+    labelEn: "Mohammad Hatta (1957)",
+    tagId: "Pidato ilmiah tentang logika",
+    tagEn: "Academic speech on logic",
     language: "id",
-    text: "Kalau kamu benar-benar peduli pada masa depan keluargamu, kamu pasti langsung membeli paket vitamin super ini sekarang juga! Jutaan orang sudah memakainya setiap pagi, jadi pasti aman dan terbukti paling ampuh untuk semua penyakit. Produk ini bahkan dipromosikan oleh selebriti terkenal yang kemarin memenangkan penghargaan film nasional.",
+    source:
+      "Mohammad Hatta — Pidato Dies Natalis UI, 11 Juni 1957",
+    sourceUrl:
+      "https://id.wikisource.org/wiki/Tanggung_Djawab_Moril_Kaum_Intelegensia",
+    text: "Orang yang mengerjakan studi mempelajari sesuatunya untuk mengerti kedudukan masalahnya, mencari pengetahuan tentang sesuatunya di dalam hubungan sebab dan akibatnya, ditinjau dari jurusan yang tertentu dan dengan metode yang tertentu pula. Bukan menghafalkan dan menerima saja apa yang dibentangkan orang lain, melainkan memahamkan dengan pikiran yang kritis. Keterangannya diuji benarnya di atas dua macam batu ujian: benarkah logikanya dan sesuaikan ia dengan kenyataan?",
   },
   {
-    id: "komentar-medsos",
-    labelId: "Komentar Medsos",
-    labelEn: "Social Media Thread",
-    tagId: "Generalisasi & kausalitas",
-    tagEn: "Generalization & false cause",
-    language: "id",
-    text: "Kemarin dua pengemudi motor di dekat rumah saya menerobos lampu merah, jadi jelas semua pengendara motor memang tidak peduli aturan. Sejak aplikasi parkir baru dipasang bulan lalu, pengunjung kafe langsung sepi; pasti aplikasi itu penyebab utamanya. Jika kita membiarkan aturan jam malam dilonggarkan sedikit saja, sebentar lagi kekacauan pasti terjadi di seluruh kota.",
-  },
-  {
-    id: "teks-objektif",
-    labelId: "Teks Objektif",
-    labelEn: "Objective Text",
-    tagId: "Kontrol negatif (sehat)",
-    tagEn: "Negative control (clean)",
+    id: "wikipedia-inflasi",
+    labelId: "Wikipedia: Inflasi",
+    labelEn: "Wikipedia: Inflation (ID)",
+    tagId: "Kontrol negatif (objektif)",
+    tagEn: "Negative control (objective)",
     language: "id",
     isControlNegative: true,
-    text: "Berdasarkan laporan evaluasi kuartalan, penerapan jam kerja hibrida menunjukkan peningkatan kepuasan karyawan sebesar 14 persen tanpa menurunkan tingkat penyelesaian proyek. Meski demikian, tim operasional mencatat adanya tantangan koordinasi pada jadwal rapat lintas divisi. Sebagai langkah lanjutan, perusahaan berencana menguji coba pedoman komunikasi asinkron selama tiga bulan sebelum menetapkan kebijakan permanen.",
+    source: "Wikipedia bahasa Indonesia — Artikel 'Inflasi' (CC BY-SA 4.0)",
+    sourceUrl: "https://id.wikipedia.org/wiki/Inflasi",
+    text: "Inflasi merupakan suatu proses meningkatnya harga-harga secara umum dan terus-menerus, kenaikan harga dari satu atau dua barang saja tidak dapat disebut inflasi kecuali bila kenaikan itu meluas atau mengakibatkan kenaikan harga pada barang lainnya.",
   },
   {
-    id: "en-debate",
-    labelId: "Debat (EN)",
-    labelEn: "Public Debate (EN)",
-    tagId: "English sample",
-    tagEn: "3–4 likely fallacies",
+    id: "eisenhower-1954",
+    labelId: "Eisenhower (1954)",
+    labelEn: "Eisenhower (1954)",
+    tagId: "Teori domino (Slippery Slope)",
+    tagEn: "Domino theory excerpt",
     language: "en",
-    text: "You have no right to lecture anyone on fiscal policy because your own startup failed last year. Either you support this proposal completely or you want the entire economy to collapse. Millions of people already believe this quick-fix plan works, so it must be the right solution. If we allow remote work two days a week, soon nobody will work at all and the whole company will go bankrupt.",
+    source:
+      "Dwight D. Eisenhower — 34th News Conference, April 7, 1954 (Public Domain)",
+    sourceUrl:
+      "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-42",
+    text: "Finally, you have broader considerations that might follow what you would call the 'falling domino' principle. You have a row of dominoes set up, you knock over the first one, and what will happen to the last one is the certainty that it will go over very quickly. So you could have a beginning of a disintegration that would have the most profound influences. But when we come to the possible sequence of events, the loss of Indochina, of Burma, of Thailand, of the Peninsula, and Indonesia following, now you begin to talk about areas that not only multiply the disadvantages that you would suffer through loss of materials, but now you are talking really about millions and millions and millions of people.",
+  },
+  {
+    id: "bush-2001",
+    labelId: "Bush (2001)",
+    labelEn: "Bush (2001)",
+    tagId: "Retorika biner (False Dilemma)",
+    tagEn: "Binary rhetoric excerpt",
+    language: "en",
+    source:
+      "George W. Bush — Address to Joint Session of Congress, September 20, 2001 (National Archives)",
+    sourceUrl:
+      "https://www.archives.gov/milestone-documents/address-before-a-joint-session-of-the-congress-2001",
+    text: "Every nation, in every region, now has a decision to make. Either you are with us, or you are with the terrorists. From this day forward, any nation that continues to harbor or support terrorism will be regarded by the United States as a hostile regime.",
   },
 ];

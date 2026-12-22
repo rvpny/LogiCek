@@ -80,6 +80,7 @@ export function HighlightViewer({
             <button
               key={`${segment.start}-${index}`}
               type="button"
+              data-highlight-id={primary.id}
               onClick={() => onSelectFinding(primary.id)}
               title={`${labelList} — ${
                 outputLanguage === "en"

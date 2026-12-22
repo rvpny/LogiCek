@@ -140,6 +140,11 @@ export function AnalyzerClient() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const activeSample = useMemo(
+    () => SAMPLE_TEXTS.find((s) => s.id === activeSampleId) ?? null,
+    [activeSampleId]
+  );
+
   const wordCount = useMemo(() => countWords(text), [text]);
   const charCount = text.length;
   const estSeconds = wordCount > 0 ? Math.max(1, Math.ceil(wordCount / 180)) : 0;
@@ -282,9 +287,15 @@ export function AnalyzerClient() {
 
   function handleSelectFinding(findingId: string) {
     setActiveFindingId(findingId);
-    const el = document.getElementById(`finding-card-${findingId}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const cardEl = document.getElementById(`finding-card-${findingId}`);
+    if (cardEl) {
+      cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    const highlightEl = document.querySelector<HTMLElement>(
+      `[data-highlight-id="${findingId}"]`
+    );
+    if (highlightEl) {
+      highlightEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
@@ -425,8 +436,8 @@ export function AnalyzerClient() {
 
       {/* Layout 2 kolom responsif */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Kolom Kiri: Editor / Teks Tersorot */}
-        <section className="lg:col-span-7 bg-surface border border-line rounded-2xl overflow-hidden">
+        {/* Kolom Kiri: Editor / Teks Tersorot (sticky di desktop saat scroll temuan) */}
+        <section className="lg:col-span-7 lg:sticky lg:top-20 bg-surface border border-line rounded-2xl overflow-hidden">
           {/* Toolbar atas editor */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-line bg-surface-muted/60">
             <div className="inline-flex items-center rounded-lg bg-surface border border-line p-0.5">
@@ -531,8 +542,27 @@ export function AnalyzerClient() {
             })}
           </div>
 
-          {/* Area Editor / Highlight */}
-          <div className="p-4 sm:p-5 min-h-[300px]">
+          {/* Atribusi sumber saat contoh cepat aktif */}
+          {activeSample && (
+            <div className="px-4 sm:px-5 py-2 border-b border-line/60 bg-canvas/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
+              <span className="truncate">
+                Sumber: <span className="text-ink">{activeSample.source}</span>
+              </span>
+              {activeSample.sourceUrl && (
+                <a
+                  href={activeSample.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:underline font-medium shrink-0"
+                >
+                  Lihat sumber
+                </a>
+              )}
+            </div>
+          )}
+
+          {/* Area Editor / Highlight (scroll internal di desktop agar tetap sticky rapi) */}
+          <div className="p-4 sm:p-5 min-h-[260px] lg:max-h-[calc(100vh-22rem)] lg:overflow-y-auto">
             {viewMode === "highlight" && result ? (
               <HighlightViewer
                 text={text}

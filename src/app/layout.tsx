@@ -24,7 +24,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://logicek.vercel.app"
+).replace(/\/+$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "LogiCek — Deteksi & Pelacakan Logical Fallacy",
     template: "%s | LogiCek",

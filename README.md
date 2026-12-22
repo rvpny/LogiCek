@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/rvpny/logicek/actions/workflows/ci.yml/badge.svg)](https://github.com/rvpny/logicek/actions/workflows/ci.yml)
 
-**LogiCek** adalah aplikasi web untuk mendeteksi, menyorot (*inline highlight*), membandingkan, dan melacak potensi **logical fallacy** (sesat pikir) dalam teks Bahasa Indonesia maupun Bahasa Inggris.
+**LogiCek** (v1.0) adalah aplikasi web untuk mendeteksi, menyorot (*inline highlight*), membandingkan, dan melacak potensi **logical fallacy** (sesat pikir) dalam teks Bahasa Indonesia maupun Bahasa Inggris.
+
+> **Demo Live:** Deploy aktif di Vercel — atur `NEXT_PUBLIC_SITE_URL` di **Vercel → Settings → Environment Variables** sesuai domain publik kamu agar `sitemap.xml` dan pratinjau Open Graph mengarah ke URL yang tepat.
 
 Dibangun dengan pendekatan **hybrid / pluggable**:
 - **Mode Lokal Heuristik** langsung aktif tanpa API key, tanpa biaya, dan tanpa perlu koneksi ke layanan AI eksternal.
